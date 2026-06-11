@@ -1,0 +1,1972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoArt Works — Paintings · Crafts · Home Décor · Nairobi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ════════════════════════════════════════
+   DESIGN TOKENS
+════════════════════════════════════════ */
+:root {
+  --ink:    #16120d;
+  --soil:   #261a0a;
+  --bark:   #5a3a18;
+  --clay:   #c2601f;
+  --amber:  #e8942a;
+  --sand:   #f0d5a8;
+  --cream:  #faf3e8;
+  --mist:   #fdf9f3;
+  --moss:   #3a5c28;
+  --leaf:   #5e8c3f;
+  --gold:   #d4a820;
+  --white:  #ffffff;
+  --shadow: rgba(22,18,13,0.12);
+  --r: 16px;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Inter',sans-serif;background:var(--mist);color:var(--ink);overflow-x:hidden;line-height:1.6}
+img{display:block;max-width:100%}
+button{cursor:pointer;font-family:'Inter',sans-serif}
+a{text-decoration:none;color:inherit}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--cream)}
+::-webkit-scrollbar-thumb{background:var(--clay);border-radius:3px}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* ════════════════════════════════════════
+   LOADER
+════════════════════════════════════════ */
+#loader{
+  position:fixed;inset:0;z-index:9999;
+  background:var(--soil);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:20px;
+  transition:opacity .8s ease,visibility .8s ease;
+}
+#loader.fade-out{opacity:0;visibility:hidden;pointer-events:none}
+.loader-ring{
+  width:64px;height:64px;border-radius:50%;
+  border:3px solid rgba(240,213,168,.15);
+  border-top-color:var(--amber);
+  animation:spin 1s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loader-brand{font-family:'Cormorant Garamond',serif;color:var(--sand);font-size:1.8rem;font-weight:300;letter-spacing:.12em;text-transform:uppercase}
+.loader-sub{color:rgba(240,213,168,.4);font-size:.7rem;letter-spacing:.3em;text-transform:uppercase}
+
+/* ════════════════════════════════════════
+   TOAST
+════════════════════════════════════════ */
+#toast-wrap{position:fixed;bottom:24px;right:24px;z-index:8000;display:flex;flex-direction:column;gap:10px;pointer-events:none}
+.toast{
+  padding:14px 20px;border-radius:14px;
+  font-size:.85rem;font-weight:500;color:#fff;
+  display:flex;align-items:center;gap:10px;
+  transform:translateX(120px);opacity:0;
+  transition:all .4s cubic-bezier(.16,1,.3,1);
+  pointer-events:auto;
+  box-shadow:0 8px 32px rgba(0,0,0,.25);
+  max-width:300px;
+}
+.toast.show{transform:translateX(0);opacity:1}
+.toast.t-success{background:rgba(58,92,40,.95)}
+.toast.t-error{background:rgba(180,40,40,.95)}
+.toast.t-info{background:rgba(90,58,24,.95)}
+.toast-icon{font-size:1rem;flex-shrink:0}
+
+/* ════════════════════════════════════════
+   NAVIGATION
+════════════════════════════════════════ */
+#nav{
+  position:fixed;top:0;left:0;right:0;z-index:700;
+  transition:background .35s,box-shadow .35s;
+}
+#nav.solid{
+  background:rgba(253,249,243,.97);
+  box-shadow:0 1px 0 rgba(22,18,13,.06),0 4px 24px rgba(22,18,13,.06);
+  backdrop-filter:blur(12px);
+}
+.admin-ribbon{
+  display:none;
+  background:linear-gradient(90deg,var(--moss),var(--leaf));
+  color:#fff;font-size:.7rem;font-weight:600;letter-spacing:.12em;
+  text-align:center;padding:6px;text-transform:uppercase;
+}
+.admin-ribbon.on{display:block}
+.nav-inner{
+  max-width:1240px;margin:0 auto;padding:0 32px;
+  height:68px;display:flex;align-items:center;justify-content:space-between;
+}
+.nav-logo{display:flex;align-items:center;gap:12px}
+.nav-logo-icon{
+  width:38px;height:38px;border-radius:10px;
+  background:var(--moss);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.nav-logo-icon svg{width:20px;height:20px}
+.nav-logo-text{line-height:1}
+.nav-logo-name{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;color:var(--ink)}
+.nav-logo-tag{font-size:.6rem;text-transform:uppercase;letter-spacing:.18em;color:var(--clay);margin-top:1px}
+.nav-links{display:flex;align-items:center;gap:6px}
+.nav-links a{
+  font-size:.82rem;font-weight:500;color:var(--bark);
+  padding:8px 14px;border-radius:8px;
+  transition:background .2s,color .2s;
+}
+.nav-links a:hover,.nav-links a.active{background:var(--cream);color:var(--clay)}
+.nav-actions{display:flex;align-items:center;gap:8px}
+.nav-wa-btn{
+  display:flex;align-items:center;gap:8px;
+  padding:9px 18px;border-radius:10px;border:none;
+  background:#25D366;color:#fff;font-size:.8rem;font-weight:600;
+  transition:all .25s;box-shadow:0 3px 12px rgba(37,211,102,.3);
+}
+.nav-wa-btn:hover{background:#1ebe5d;transform:translateY(-1px);box-shadow:0 6px 20px rgba(37,211,102,.35)}
+.nav-admin-btn{
+  display:flex;align-items:center;gap:7px;
+  padding:9px 16px;border-radius:10px;border:1.5px solid rgba(90,58,24,.2);
+  background:transparent;color:var(--bark);font-size:.8rem;font-weight:600;
+  transition:all .25s;
+}
+.nav-admin-btn:hover{background:var(--cream);border-color:var(--clay);color:var(--clay)}
+.nav-admin-btn.logged-in{background:var(--moss);border-color:var(--moss);color:#fff}
+.nav-add-btn{
+  display:none;align-items:center;gap:7px;
+  padding:9px 18px;border-radius:10px;border:none;
+  background:var(--clay);color:#fff;font-size:.8rem;font-weight:600;
+  transition:all .25s;box-shadow:0 3px 12px rgba(194,96,31,.3);
+}
+.nav-add-btn:hover{background:var(--bark);box-shadow:0 6px 20px rgba(194,96,31,.4);transform:translateY(-1px)}
+.nav-add-btn.on{display:flex}
+.nav-notif-btn{
+  display:none;position:relative;
+  width:38px;height:38px;border-radius:10px;border:1.5px solid rgba(90,58,24,.2);
+  background:transparent;color:var(--bark);font-size:1.1rem;
+  align-items:center;justify-content:center;
+  transition:all .25s;
+}
+.nav-notif-btn.on{display:flex}
+.nav-notif-btn:hover{background:var(--cream);border-color:var(--clay);color:var(--clay)}
+.notif-dot{
+  position:absolute;top:-3px;right:-3px;
+  width:16px;height:16px;border-radius:50%;
+  background:#e03030;color:#fff;font-size:.6rem;font-weight:700;
+  display:none;align-items:center;justify-content:center;
+  border:2px solid var(--mist);
+}
+.notif-dot.on{display:flex}
+.hamburger{
+  display:none;width:38px;height:38px;border-radius:8px;border:none;
+  background:transparent;color:var(--bark);font-size:1.3rem;align-items:center;justify-content:center;
+}
+
+/* ════════════════════════════════════════
+   MOBILE NAV DRAWER
+════════════════════════════════════════ */
+#nav-drawer{
+  position:fixed;top:0;right:0;bottom:0;width:280px;z-index:800;
+  background:var(--white);box-shadow:-8px 0 40px rgba(22,18,13,.15);
+  transform:translateX(100%);transition:transform .35s cubic-bezier(.4,0,.2,1);
+  padding:24px;display:flex;flex-direction:column;gap:8px;
+}
+#nav-drawer.open{transform:translateX(0)}
+#nav-overlay{
+  position:fixed;inset:0;z-index:790;background:rgba(22,18,13,.5);
+  opacity:0;visibility:hidden;transition:all .3s;
+}
+#nav-overlay.on{opacity:1;visibility:visible}
+.drawer-close{
+  align-self:flex-end;width:36px;height:36px;border-radius:50%;
+  border:1.5px solid rgba(90,58,24,.15);background:var(--cream);
+  color:var(--bark);font-size:1.1rem;display:flex;align-items:center;justify-content:center;
+  margin-bottom:8px;
+}
+.drawer-link{
+  display:block;padding:12px 16px;border-radius:10px;
+  font-size:.95rem;font-weight:500;color:var(--bark);
+  transition:all .2s;
+}
+.drawer-link:hover{background:var(--cream);color:var(--clay)}
+
+/* ════════════════════════════════════════
+   HERO
+════════════════════════════════════════ */
+#hero{
+  min-height:100vh;
+  background:linear-gradient(160deg,#1a110600 0%,#261a0a 40%,#0e1a08 100%);
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;
+  padding:120px 32px 80px;
+}
+.hero-bg-img{
+  position:absolute;inset:0;
+  background:url('https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?w=1600&auto=format&fit=crop') center/cover no-repeat;
+  opacity:.22;
+  transform:scale(1.05);
+  animation:slow-zoom 18s ease-in-out infinite alternate;
+}
+@keyframes slow-zoom{0%{transform:scale(1.05)}100%{transform:scale(1.12)}}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(160deg,rgba(22,18,13,.75) 0%,rgba(38,26,10,.88) 60%,rgba(14,26,8,.85) 100%)}
+.hero-particles{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.particle{
+  position:absolute;border-radius:50%;
+  animation:particle-float linear infinite;
+  opacity:0;
+}
+@keyframes particle-float{
+  0%{transform:translateY(100vh) rotate(0deg);opacity:0}
+  10%{opacity:1}
+  90%{opacity:.4}
+  100%{transform:translateY(-20vh) rotate(720deg);opacity:0}
+}
+.hero-inner{
+  position:relative;z-index:2;
+  max-width:1240px;margin:0 auto;width:100%;
+  display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:7px 16px;border-radius:100px;
+  border:1px solid rgba(240,213,168,.2);
+  background:rgba(240,213,168,.06);
+  font-size:.7rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+  color:rgba(240,213,168,.7);margin-bottom:20px;
+}
+.hero-pulse{width:6px;height:6px;border-radius:50%;background:var(--leaf);animation:pulse 2s ease infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.6)}}
+.hero-h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2.8rem,5vw,5rem);
+  font-weight:300;line-height:1.08;color:var(--sand);
+  margin-bottom:22px;
+}
+.hero-h1 .line-accent{font-style:italic;color:rgba(240,213,168,.55);display:block}
+.hero-h1 .line-bold{font-weight:600;color:#fff;display:block}
+.hero-desc{
+  font-size:.98rem;line-height:1.75;
+  color:rgba(240,213,168,.6);max-width:460px;margin-bottom:36px;
+}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:48px}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:13px 28px;border-radius:12px;border:none;
+  background:var(--clay);color:#fff;font-size:.88rem;font-weight:600;
+  transition:all .3s;box-shadow:0 4px 18px rgba(194,96,31,.4);
+}
+.btn-primary:hover{background:var(--amber);transform:translateY(-2px);box-shadow:0 8px 28px rgba(194,96,31,.5)}
+.btn-ghost{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:13px 28px;border-radius:12px;
+  border:1.5px solid rgba(240,213,168,.25);
+  background:transparent;color:rgba(240,213,168,.8);font-size:.88rem;font-weight:500;
+  transition:all .3s;
+}
+.btn-ghost:hover{border-color:rgba(240,213,168,.5);background:rgba(240,213,168,.07);transform:translateY(-2px)}
+.hero-stats{
+  display:flex;gap:32px;padding-top:32px;
+  border-top:1px solid rgba(240,213,168,.1);
+}
+.hero-stat-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2.2rem;font-weight:600;color:var(--sand);line-height:1;
+}
+.hero-stat-lbl{font-size:.68rem;text-transform:uppercase;letter-spacing:.14em;color:rgba(240,213,168,.4);margin-top:4px}
+
+/* Hero visual — layered cards */
+.hero-visual{position:relative;display:flex;justify-content:center;align-items:center;height:520px}
+.hv-card{
+  position:absolute;border-radius:22px;overflow:hidden;
+  box-shadow:0 24px 64px rgba(0,0,0,.55);
+  transition:transform .6s cubic-bezier(.34,1.56,.64,1);
+}
+.hv-card img{width:100%;height:100%;object-fit:cover}
+.hv-main{width:280px;height:360px;left:20px;top:60px;z-index:3}
+.hv-b1{width:240px;height:310px;left:80px;top:40px;z-index:2;opacity:.75;transform:rotate(5deg)}
+.hv-b2{width:200px;height:260px;left:130px;top:20px;z-index:1;opacity:.45;transform:rotate(10deg)}
+.hero-visual:hover .hv-main{transform:rotate(-3deg) translateY(-10px)}
+.hero-visual:hover .hv-b1{transform:rotate(7deg) translateY(-6px)}
+.hero-visual:hover .hv-b2{transform:rotate(14deg) translateY(-2px)}
+.hv-tag{
+  position:absolute;bottom:20px;left:20px;right:20px;z-index:4;
+  background:rgba(22,18,13,.85);backdrop-filter:blur(14px);
+  border-radius:14px;padding:14px 16px;
+  border:1px solid rgba(240,213,168,.12);
+}
+.hv-tag-name{font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:500;color:#fff}
+.hv-tag-price{font-size:.82rem;color:var(--amber);font-weight:600;margin-top:3px}
+.hv-tag-stars{color:var(--gold);font-size:.8rem;letter-spacing:2px;margin-top:3px}
+.hv-float{
+  position:absolute;bottom:-30px;right:-10px;
+  background:rgba(22,18,13,.9);backdrop-filter:blur(16px);
+  border-radius:16px;padding:14px 18px;border:1px solid rgba(240,213,168,.1);
+  max-width:190px;animation:float-card 4s ease-in-out infinite;
+  z-index:5;
+}
+@keyframes float-card{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.hv-float-label{font-size:.65rem;text-transform:uppercase;letter-spacing:.12em;color:rgba(240,213,168,.4);margin-bottom:6px}
+.hv-float-row{display:flex;align-items:center;gap:8px}
+.hv-float-avatar{width:32px;height:32px;border-radius:50%;object-fit:cover;flex-shrink:0;border:2px solid rgba(240,213,168,.2)}
+.hv-float-name{font-size:.82rem;font-weight:600;color:var(--sand)}
+.hv-float-text{font-size:.72rem;color:rgba(240,213,168,.55);margin-top:3px}
+
+/* ════════════════════════════════════════
+   MARQUEE TICKER
+════════════════════════════════════════ */
+.ticker{
+  background:var(--ink);border-top:1px solid rgba(240,213,168,.06);
+  border-bottom:1px solid rgba(240,213,168,.06);
+  padding:13px 0;overflow:hidden;
+}
+.ticker-track{
+  display:flex;white-space:nowrap;
+  animation:ticker-run 30s linear infinite;
+}
+@keyframes ticker-run{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.ticker-item{
+  display:inline-flex;align-items:center;gap:14px;
+  padding:0 28px;
+  font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+  color:rgba(240,213,168,.4);
+}
+.ticker-dot{color:var(--clay);font-size:.8rem}
+
+/* ════════════════════════════════════════
+   SECTION BASE
+════════════════════════════════════════ */
+.sec{padding:100px 32px}
+.sec-inner{max-width:1240px;margin:0 auto}
+.sec-eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:.68rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--clay);margin-bottom:14px;
+}
+.sec-eyebrow-line{display:inline-block;width:24px;height:1.5px;background:var(--clay)}
+.sec-h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2.2rem,3.5vw,3.4rem);
+  font-weight:400;line-height:1.12;color:var(--ink);
+}
+.sec-h2 em{font-style:italic;color:var(--clay)}
+.sec-desc{font-size:.95rem;color:var(--bark);line-height:1.75;max-width:520px;opacity:.8;margin-top:12px}
+
+/* ════════════════════════════════════════
+   SERVICES TAB SECTION
+════════════════════════════════════════ */
+#services{background:var(--white)}
+.services-layout{display:grid;grid-template-columns:280px 1fr;gap:48px;margin-top:56px;align-items:start}
+.service-tabs{display:flex;flex-direction:column;gap:6px;position:sticky;top:90px}
+.stab{
+  display:flex;align-items:center;gap:14px;
+  padding:16px 18px;border-radius:14px;border:none;
+  background:transparent;text-align:left;
+  transition:all .25s;cursor:pointer;width:100%;
+}
+.stab-icon{
+  width:42px;height:42px;border-radius:10px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.2rem;
+  background:var(--cream);transition:all .25s;
+}
+.stab-label{font-size:.88rem;font-weight:600;color:var(--bark);transition:color .25s}
+.stab-sub{font-size:.72rem;color:var(--bark);opacity:.5;margin-top:1px}
+.stab:hover{background:var(--cream)}
+.stab.active{background:linear-gradient(135deg,var(--clay),var(--bark))}
+.stab.active .stab-icon{background:rgba(255,255,255,.15)}
+.stab.active .stab-label{color:#fff}
+.stab.active .stab-sub{color:rgba(255,255,255,.6);opacity:1}
+.service-panels{}
+.spanel{display:none;animation:panel-in .4s ease}
+.spanel.active{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+@keyframes panel-in{0%{opacity:0;transform:translateY(12px)}100%{opacity:1;transform:none}}
+.spanel-card{
+  background:var(--cream);border-radius:20px;padding:28px;
+  border:1px solid rgba(90,58,24,.08);
+  transition:all .3s cubic-bezier(.34,1.56,.64,1);
+}
+.spanel-card:hover{transform:translateY(-6px);box-shadow:0 16px 48px rgba(22,18,13,.1);background:var(--white)}
+.spanel-card-icon{font-size:2rem;margin-bottom:16px}
+.spanel-card-title{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:500;color:var(--ink);margin-bottom:8px}
+.spanel-card-desc{font-size:.83rem;color:var(--bark);line-height:1.65;opacity:.8}
+.spanel-card-price{
+  display:inline-block;margin-top:14px;
+  padding:5px 12px;border-radius:8px;
+  background:rgba(194,96,31,.08);border:1px solid rgba(194,96,31,.2);
+  font-size:.78rem;font-weight:600;color:var(--clay);
+}
+.spanel-wide{grid-column:1/-1}
+.spanel-wide .spanel-card{
+  display:flex;align-items:center;gap:28px;
+}
+.spanel-wide .spanel-card-img{
+  width:180px;height:140px;border-radius:14px;overflow:hidden;flex-shrink:0;
+}
+.spanel-wide .spanel-card-img img{width:100%;height:100%;object-fit:cover}
+
+/* ════════════════════════════════════════
+   PORTFOLIO / GALLERY TABS
+════════════════════════════════════════ */
+#portfolio{background:var(--mist)}
+.portfolio-header{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px;margin-bottom:40px}
+.filter-pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{
+  padding:8px 20px;border-radius:100px;
+  border:1.5px solid rgba(90,58,24,.18);background:transparent;
+  font-size:.78rem;font-weight:600;color:var(--bark);
+  transition:all .25s;
+}
+.pill:hover{background:var(--cream);border-color:var(--clay);color:var(--clay)}
+.pill.active{background:var(--clay);border-color:var(--clay);color:#fff}
+#gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:22px;
+}
+.gallery-card{
+  background:var(--white);border-radius:20px;overflow:hidden;
+  box-shadow:0 2px 12px var(--shadow);
+  transition:transform .4s cubic-bezier(.34,1.56,.64,1),box-shadow .4s;
+  cursor:pointer;
+}
+.gallery-card:hover{transform:translateY(-8px);box-shadow:0 20px 50px rgba(22,18,13,.14)}
+.gc-img{
+  height:220px;overflow:hidden;position:relative;
+  background:linear-gradient(135deg,var(--clay),var(--moss));
+}
+.gc-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.gallery-card:hover .gc-img img{transform:scale(1.08)}
+.gc-img-placeholder{
+  width:100%;height:100%;
+  display:flex;align-items:center;justify-content:center;font-size:3rem;
+  background:linear-gradient(135deg,rgba(194,96,31,.3),rgba(58,92,40,.3));
+}
+.gc-badge{
+  position:absolute;top:12px;left:12px;
+  padding:4px 10px;border-radius:7px;
+  font-size:.63rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+}
+.gc-badge.sale{background:#e03030;color:#fff}
+.gc-badge.verified{
+  position:absolute;top:12px;right:12px;left:auto;
+  background:var(--moss);color:#fff;
+  display:flex;align-items:center;gap:3px;
+}
+.gc-body{padding:18px 20px 20px}
+.gc-cat{font-size:.65rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--clay);margin-bottom:6px}
+.gc-name{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:500;color:var(--ink);margin-bottom:5px;line-height:1.2}
+.gc-short{font-size:.78rem;color:var(--bark);opacity:.7;margin-bottom:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.gc-stars{color:var(--gold);font-size:.82rem;letter-spacing:2px;margin-bottom:10px}
+.gc-reviews{font-size:.72rem;color:var(--bark);opacity:.55;margin-left:6px}
+.gc-footer{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.gc-price{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:600;color:var(--clay)}
+.gc-old{font-size:.8rem;color:#aaa;text-decoration:line-through;margin-left:6px}
+.gc-actions{display:flex;gap:8px}
+.btn-enquire{
+  flex:1;padding:10px 0;border-radius:10px;border:none;
+  background:var(--ink);color:#fff;font-size:.78rem;font-weight:600;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  transition:all .25s;
+}
+.btn-enquire:hover{background:var(--clay)}
+.btn-eye{
+  width:38px;border-radius:10px;
+  border:1.5px solid rgba(90,58,24,.15);background:var(--cream);
+  color:var(--bark);font-size:.9rem;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .25s;
+}
+.btn-eye:hover{background:var(--clay);color:#fff;border-color:var(--clay)}
+/* Admin card buttons */
+.btn-edit-card{
+  flex:1;padding:10px 0;border-radius:10px;
+  border:1.5px solid rgba(90,58,24,.18);background:var(--cream);
+  color:var(--bark);font-size:.78rem;font-weight:600;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  transition:all .25s;
+}
+.btn-edit-card:hover{background:var(--clay);color:#fff;border-color:var(--clay)}
+.btn-del-card{
+  width:38px;border-radius:10px;
+  border:1.5px solid rgba(220,60,60,.2);background:rgba(220,60,60,.05);
+  color:#c13333;font-size:.9rem;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .25s;
+}
+.btn-del-card:hover{background:#c13333;color:#fff;border-color:#c13333}
+.empty-gallery{
+  grid-column:1/-1;text-align:center;padding:80px 20px;
+}
+.empty-gallery-icon{font-size:3.5rem;margin-bottom:16px;opacity:.4}
+.empty-gallery h3{font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--ink);margin-bottom:8px}
+.empty-gallery p{font-size:.88rem;color:var(--bark);opacity:.6}
+
+/* ════════════════════════════════════════
+   ABOUT
+════════════════════════════════════════ */
+#about{background:var(--soil)}
+#about .sec-eyebrow{color:var(--sand)}
+#about .sec-eyebrow-line{background:var(--sand)}
+#about .sec-h2{color:var(--sand)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;margin-top:56px}
+.about-text p{font-size:.92rem;line-height:1.8;color:rgba(240,213,168,.65);margin-bottom:18px}
+.about-contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}
+.aci{
+  background:rgba(240,213,168,.05);border:1px solid rgba(240,213,168,.1);
+  border-radius:14px;padding:16px 18px;
+}
+.aci-icon{font-size:1.2rem;margin-bottom:6px}
+.aci-lbl{font-size:.62rem;text-transform:uppercase;letter-spacing:.14em;color:rgba(240,213,168,.4);margin-bottom:3px}
+.aci-val{font-size:.85rem;color:var(--sand);font-weight:500;word-break:break-all}
+.about-services{display:flex;flex-direction:column;gap:12px}
+.about-serv-item{
+  background:rgba(240,213,168,.04);border:1px solid rgba(240,213,168,.08);
+  border-radius:16px;padding:20px 22px;
+  display:flex;align-items:flex-start;gap:16px;
+  transition:all .3s;
+}
+.about-serv-item:hover{background:rgba(240,213,168,.08);border-color:rgba(194,96,31,.3);transform:translateX(6px)}
+.about-serv-icon{font-size:1.6rem;flex-shrink:0;line-height:1}
+.about-serv-title{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:500;color:var(--sand);margin-bottom:4px}
+.about-serv-desc{font-size:.78rem;color:rgba(240,213,168,.5);line-height:1.55}
+
+/* ════════════════════════════════════════
+   TESTIMONIALS
+════════════════════════════════════════ */
+#testimonials{background:var(--cream)}
+.testi-scroll{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:22px;margin-top:56px;
+}
+.tcard{
+  background:var(--white);border-radius:20px;padding:28px;
+  box-shadow:0 2px 14px var(--shadow);
+  transition:transform .35s,box-shadow .35s;
+}
+.tcard:hover{transform:translateY(-6px);box-shadow:0 18px 44px rgba(22,18,13,.1)}
+.tcard-stars{color:var(--gold);font-size:.95rem;letter-spacing:2px;margin-bottom:16px}
+.tcard-quote{
+  font-family:'Cormorant Garamond',serif;font-size:1.05rem;
+  font-style:italic;color:var(--ink);line-height:1.65;margin-bottom:22px;
+}
+.tcard-author{display:flex;align-items:center;gap:12px}
+.tcard-av{width:42px;height:42px;border-radius:50%;object-fit:cover;flex-shrink:0;border:2px solid var(--cream)}
+.tcard-name{font-weight:600;font-size:.85rem;color:var(--ink)}
+.tcard-loc{font-size:.72rem;color:var(--bark);opacity:.55;margin-top:1px}
+
+/* ════════════════════════════════════════
+   CONTACT
+════════════════════════════════════════ */
+#contact{background:var(--mist)}
+.contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:64px;align-items:start;margin-top:56px}
+.contact-left h3{font-family:'Cormorant Garamond',serif;font-size:1.9rem;color:var(--ink);margin-bottom:12px}
+.contact-left p{font-size:.88rem;color:var(--bark);line-height:1.75;opacity:.8;margin-bottom:28px}
+.cinfo-item{display:flex;align-items:flex-start;gap:14px;margin-bottom:20px}
+.cinfo-icon{
+  width:42px;height:42px;border-radius:12px;flex-shrink:0;
+  background:var(--white);border:1.5px solid rgba(90,58,24,.12);
+  display:flex;align-items:center;justify-content:center;font-size:1.1rem;
+}
+.cinfo-lbl{font-size:.67rem;text-transform:uppercase;letter-spacing:.13em;color:var(--clay);font-weight:700;margin-bottom:2px}
+.cinfo-val{font-size:.88rem;color:var(--ink);font-weight:500}
+.wa-cta-btn{
+  display:flex;align-items:center;gap:10px;
+  padding:14px 24px;border-radius:14px;border:none;
+  background:#25D366;color:#fff;font-size:.9rem;font-weight:600;
+  transition:all .3s;box-shadow:0 4px 18px rgba(37,211,102,.3);
+  margin-top:28px;
+}
+.wa-cta-btn:hover{background:#1ebe5d;transform:translateY(-2px);box-shadow:0 8px 28px rgba(37,211,102,.4)}
+.contact-form-box{
+  background:var(--white);border-radius:24px;padding:40px;
+  box-shadow:0 4px 32px var(--shadow);
+}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fg{margin-bottom:16px}
+.fg label{display:block;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--bark);margin-bottom:6px}
+.fg input,.fg textarea,.fg select{
+  width:100%;padding:11px 14px;border-radius:10px;
+  border:1.5px solid rgba(90,58,24,.14);background:var(--mist);
+  font-family:'Inter',sans-serif;font-size:.875rem;color:var(--ink);
+  transition:border-color .25s,box-shadow .25s;outline:none;
+  appearance:none;
+}
+.fg input:focus,.fg textarea:focus,.fg select:focus{
+  border-color:var(--clay);box-shadow:0 0 0 3px rgba(194,96,31,.1);background:var(--white);
+}
+.fg textarea{resize:vertical;min-height:110px}
+.btn-send{
+  width:100%;padding:13px;border-radius:12px;border:none;
+  background:var(--clay);color:#fff;font-size:.9rem;font-weight:600;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  transition:all .25s;margin-top:4px;
+}
+.btn-send:hover{background:var(--bark);transform:translateY(-1px)}
+
+/* ════════════════════════════════════════
+   FOOTER
+════════════════════════════════════════ */
+footer{background:var(--soil);color:rgba(240,213,168,.55);padding:64px 32px 28px}
+.footer-inner{max-width:1240px;margin:0 auto}
+.footer-grid{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px}
+.footer-brand-name{font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--sand);margin-bottom:10px}
+.footer-brand-desc{font-size:.82rem;line-height:1.7;max-width:220px}
+.footer-col h4{font-size:.68rem;text-transform:uppercase;letter-spacing:.18em;color:var(--sand);font-weight:700;margin-bottom:16px}
+.footer-col a{display:block;font-size:.82rem;margin-bottom:9px;color:rgba(240,213,168,.5);transition:color .2s}
+.footer-col a:hover{color:var(--sand)}
+.footer-social{display:flex;gap:10px;margin-top:16px}
+.fsoc{
+  width:36px;height:36px;border-radius:9px;
+  background:rgba(240,213,168,.06);border:1px solid rgba(240,213,168,.1);
+  display:flex;align-items:center;justify-content:center;font-size:.9rem;
+  color:rgba(240,213,168,.5);transition:all .25s;
+}
+.fsoc:hover{background:var(--clay);border-color:var(--clay);color:#fff}
+.footer-bottom{
+  padding-top:24px;border-top:1px solid rgba(240,213,168,.08);
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;
+  font-size:.75rem;
+}
+
+/* ════════════════════════════════════════
+   MODALS — BASE
+════════════════════════════════════════ */
+.modal-wrap{
+  position:fixed;inset:0;z-index:900;
+  background:rgba(22,18,13,.8);backdrop-filter:blur(10px);
+  display:none;align-items:center;justify-content:center;padding:20px;
+  overflow-y:auto;
+}
+.modal-wrap.open{display:flex}
+.modal-box{
+  background:var(--white);border-radius:28px;width:100%;
+  position:relative;
+  opacity:0;transform:scale(.94) translateY(16px);
+  transition:all .4s cubic-bezier(.16,1,.3,1);
+}
+.modal-wrap.open .modal-box{opacity:1;transform:scale(1) translateY(0)}
+.mclose{
+  position:absolute;top:18px;right:18px;
+  width:34px;height:34px;border-radius:50%;
+  border:1.5px solid rgba(90,58,24,.15);background:var(--cream);
+  color:var(--bark);font-size:1rem;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .2s;z-index:2;
+}
+.mclose:hover{background:var(--clay);color:#fff;border-color:var(--clay)}
+.modal-wrap.overlay-close{cursor:default}
+
+/* AUTH modal */
+#modal-auth .modal-box{max-width:420px;padding:48px 36px}
+.auth-logo{
+  width:64px;height:64px;border-radius:18px;background:var(--moss);
+  display:flex;align-items:center;justify-content:center;font-size:1.8rem;
+  margin:0 auto 20px;
+}
+#modal-auth h3{text-align:center;font-family:'Cormorant Garamond',serif;font-size:1.9rem;margin-bottom:6px}
+#modal-auth .modal-sub{text-align:center;font-size:.83rem;color:var(--bark);opacity:.7;margin-bottom:28px}
+.auth-hint{text-align:center;font-size:.75rem;color:var(--bark);opacity:.5;margin-top:14px}
+.auth-hint span{color:var(--clay);cursor:pointer;text-decoration:underline}
+.setup-sep{margin-top:20px;padding-top:20px;border-top:1px solid rgba(90,58,24,.12)}
+.setup-sep h4{font-size:.82rem;font-weight:600;color:var(--bark);margin-bottom:14px}
+
+/* EDITOR modal */
+#modal-editor .modal-box{max-width:660px;padding:40px;max-height:90vh;overflow-y:auto}
+#modal-editor h3{font-family:'Cormorant Garamond',serif;font-size:1.9rem;margin-bottom:4px}
+#modal-editor .modal-sub{font-size:.82rem;color:var(--bark);opacity:.65;margin-bottom:28px}
+
+/* DETAIL modal */
+#modal-detail .modal-box{max-width:860px;overflow:hidden;padding:0}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr}
+.detail-img-area{position:relative;min-height:400px;background:var(--cream)}
+.detail-img-area img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.detail-img-placeholder{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:5rem;background:linear-gradient(135deg,rgba(194,96,31,.2),rgba(58,92,40,.2));
+}
+.detail-img-badge{
+  position:absolute;top:14px;left:14px;
+  background:#e03030;color:#fff;font-size:.68rem;font-weight:700;
+  padding:4px 10px;border-radius:7px;letter-spacing:.05em;
+}
+.detail-body{padding:36px;overflow-y:auto;max-height:88vh}
+.detail-cat{font-size:.65rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--clay);margin-bottom:8px}
+.detail-name{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:500;line-height:1.1;margin-bottom:8px}
+.detail-short{font-size:.88rem;color:var(--bark);opacity:.75;margin-bottom:18px}
+.detail-stars{color:var(--gold);font-size:.9rem;letter-spacing:2px;margin-bottom:18px}
+.detail-price-row{display:flex;align-items:baseline;gap:10px;margin-bottom:22px}
+.detail-price{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:600;color:var(--clay)}
+.detail-oldprice{font-size:.95rem;color:#aaa;text-decoration:line-through}
+.detail-meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px}
+.dmi{background:var(--mist);border-radius:10px;padding:11px 14px}
+.dmi-lbl{font-size:.63rem;text-transform:uppercase;letter-spacing:.12em;color:var(--clay);font-weight:700;margin-bottom:2px}
+.dmi-val{font-size:.85rem;color:var(--ink);font-weight:500}
+.detail-desc-block{background:var(--cream);border-radius:14px;padding:16px 18px;margin-bottom:24px}
+.detail-desc-block h5{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--clay);margin-bottom:6px}
+.detail-desc-block p{font-size:.85rem;color:var(--bark);line-height:1.7}
+.detail-btns{display:flex;gap:10px}
+
+/* REQUEST modal */
+#modal-request .modal-box{max-width:500px;padding:40px}
+#modal-request h3{font-family:'Cormorant Garamond',serif;font-size:1.9rem;margin-bottom:4px}
+#modal-request .modal-sub{font-size:.82rem;color:var(--bark);opacity:.65;margin-bottom:20px}
+.req-preview{
+  display:flex;align-items:center;gap:14px;
+  padding:14px 16px;background:var(--mist);border-radius:14px;
+  border:1px solid rgba(90,58,24,.1);margin-bottom:22px;
+}
+.req-preview-img{width:54px;height:54px;border-radius:10px;object-fit:cover;flex-shrink:0}
+.req-preview-name{font-weight:600;font-size:.88rem;margin-bottom:3px}
+.req-preview-price{font-size:.8rem;color:var(--clay);font-weight:600}
+
+/* PROFILE modal */
+#modal-profile .modal-box{max-width:540px;padding:40px;max-height:88vh;overflow-y:auto}
+#modal-profile h3{font-family:'Cormorant Garamond',serif;font-size:1.9rem;margin-bottom:4px}
+#modal-profile .modal-sub{font-size:.82rem;color:var(--bark);opacity:.65;margin-bottom:24px}
+
+/* NOTIF panel */
+#notif-panel{
+  position:fixed;top:76px;right:20px;width:300px;
+  background:var(--white);border-radius:20px;
+  box-shadow:0 8px 40px rgba(22,18,13,.15);
+  border:1px solid rgba(90,58,24,.1);z-index:700;
+  display:none;overflow:hidden;
+}
+#notif-panel.open{display:block}
+.np-head{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:16px 18px;border-bottom:1px solid rgba(90,58,24,.08);
+}
+.np-head h4{font-size:.88rem;font-weight:600;color:var(--ink)}
+.np-close{background:none;border:none;color:var(--bark);font-size:.95rem;cursor:pointer;padding:2px 6px}
+.np-body{max-height:260px;overflow-y:auto;padding:10px}
+.np-item{padding:11px 13px;border-radius:12px;background:rgba(194,96,31,.06);border:1px solid rgba(194,96,31,.1);margin-bottom:8px}
+.np-item-prod{font-size:.75rem;font-weight:700;color:var(--clay);margin-bottom:2px}
+.np-item-msg{font-size:.8rem;color:var(--ink)}
+.np-item-time{font-size:.68rem;color:var(--bark);opacity:.5;margin-top:3px}
+.np-empty{text-align:center;padding:28px;font-size:.82rem;color:var(--bark);opacity:.5}
+
+/* ════════════════════════════════════════
+   SCROLL REVEAL
+════════════════════════════════════════ */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .65s ease,transform .65s ease}
+.reveal.in{opacity:1;transform:none}
+.reveal-left{opacity:0;transform:translateX(-24px);transition:opacity .65s ease,transform .65s ease}
+.reveal-left.in{opacity:1;transform:none}
+.reveal-right{opacity:0;transform:translateX(24px);transition:opacity .65s ease,transform .65s ease}
+.reveal-right.in{opacity:1;transform:none}
+
+/* ════════════════════════════════════════
+   RESPONSIVE
+════════════════════════════════════════ */
+@media(max-width:1040px){
+  .hero-inner{grid-template-columns:1fr}
+  .hero-visual{display:none}
+  .services-layout{grid-template-columns:1fr}
+  .service-tabs{flex-direction:row;overflow-x:auto;position:static;padding-bottom:4px}
+  .stab{min-width:160px}
+  .spanel.active{grid-template-columns:1fr}
+  .spanel-wide .spanel-card{flex-direction:column}
+  .spanel-wide .spanel-card-img{width:100%;height:180px}
+  .about-grid{grid-template-columns:1fr}
+  .testi-scroll{grid-template-columns:1fr 1fr}
+  .contact-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .detail-grid{grid-template-columns:1fr}
+  #gallery-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:680px){
+  .sec{padding:72px 20px}
+  .nav-inner{padding:0 20px}
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .nav-wa-btn span{display:none}
+  #gallery-grid{grid-template-columns:1fr}
+  .testi-scroll{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .hero-stats{gap:20px}
+  .hero-stat-num{font-size:1.8rem}
+  #hero{padding:100px 20px 64px}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ LOADER ═══ -->
+<div id="loader">
+  <div class="loader-ring"></div>
+  <div class="loader-brand">EcoArt Works</div>
+  <div class="loader-sub">Paintings · Crafts · Home Décor</div>
+</div>
+
+<!-- ═══ TOASTS ═══ -->
+<div id="toast-wrap"></div>
+
+<!-- ═══ NAVBAR ═══ -->
+<nav id="nav">
+  <div class="admin-ribbon" id="admin-ribbon">⚙ Admin Mode Active — Add, Edit &amp; Manage your portfolio</div>
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo">
+      <div class="nav-logo-icon">
+        <svg viewBox="0 0 20 20" fill="none">
+          <path d="M10 2C5 4.5 3 10 5 17 9 12 15 11 19 5 16 3.5 13 2 10 2Z" fill="#faf3e8"/>
+          <path d="M5 17C8 13 10.5 10.5 12 8" stroke="rgba(250,243,232,.5)" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="nav-logo-text">
+        <div class="nav-logo-name">EcoArt Works</div>
+        <div class="nav-logo-tag">Nairobi, Kenya</div>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="#hero">Home</a>
+      <a href="#services">Services</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#about">About</a>
+      <a href="#testimonials">Reviews</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <button class="nav-wa-btn" onclick="openWhatsApp('Hello! I found your EcoArt Works website and would like to enquire about your services.')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        <span>WhatsApp</span>
+      </button>
+      <button class="nav-notif-btn" id="notif-btn" onclick="toggleNotif()">
+        🔔
+        <span class="notif-dot" id="notif-dot">0</span>
+      </button>
+      <button class="nav-admin-btn" id="admin-btn" onclick="onAdminBtnClick()">🔒 Admin</button>
+      <button class="nav-add-btn" id="add-btn" onclick="openEditor()">+ Add Work</button>
+      <button class="hamburger" id="hamburger" onclick="toggleDrawer()">☰</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══ MOBILE DRAWER ═══ -->
+<div id="nav-overlay" onclick="closeDrawer()"></div>
+<div id="nav-drawer">
+  <button class="drawer-close" onclick="closeDrawer()">✕</button>
+  <a class="drawer-link" href="#hero" onclick="closeDrawer()">Home</a>
+  <a class="drawer-link" href="#services" onclick="closeDrawer()">Services</a>
+  <a class="drawer-link" href="#portfolio" onclick="closeDrawer()">Portfolio</a>
+  <a class="drawer-link" href="#about" onclick="closeDrawer()">About</a>
+  <a class="drawer-link" href="#testimonials" onclick="closeDrawer()">Reviews</a>
+  <a class="drawer-link" href="#contact" onclick="closeDrawer()">Contact</a>
+  <a class="drawer-link" href="https://wa.me/254704902991" target="_blank" style="color:#25D366;font-weight:600">💬 WhatsApp Me</a>
+</div>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero">
+  <div class="hero-bg-img"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-particles" id="particles"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge reveal in">
+        <span class="hero-pulse"></span>
+        Available for commissions · Nairobi, Kenya
+      </div>
+      <h1 class="hero-h1 reveal in">
+        <span class="line-accent">Art that transforms</span>
+        <span class="line-bold">your home &amp;</span>
+        <span style="font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;color:rgba(240,213,168,.6);display:block">your world</span>
+      </h1>
+      <p class="hero-desc reveal in">Original paintings, handcrafted décor, woven art, and home organization — every piece made by hand in Nairobi with love for Kenyan craftsmanship.</p>
+      <div class="hero-btns reveal in">
+        <button class="btn-primary" onclick="document.getElementById('portfolio').scrollIntoView({behavior:'smooth'})">
+          ↓ View My Work
+        </button>
+        <button class="btn-ghost" onclick="openWhatsApp('Hi! I\'d like to commission a custom piece from EcoArt Works.')">
+          ✦ Commission a Piece
+        </button>
+      </div>
+      <div class="hero-stats reveal in">
+        <div><div class="hero-stat-num"><span class="count" data-to="120">0</span>+</div><div class="hero-stat-lbl">Works Created</div></div>
+        <div style="width:1px;background:rgba(240,213,168,.1)"></div>
+        <div><div class="hero-stat-num"><span class="count" data-to="340">0</span>+</div><div class="hero-stat-lbl">Happy Clients</div></div>
+        <div style="width:1px;background:rgba(240,213,168,.1)"></div>
+        <div><div class="hero-stat-num"><span class="count" data-to="7">0</span></div><div class="hero-stat-lbl">Years Creating</div></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hv-b2"></div>
+      <div class="hv-card hv-b1"><img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=600&auto=format&fit=crop" alt=""></div>
+      <div class="hv-card hv-main">
+        <img src="https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?w=600&auto=format&fit=crop" alt="Featured artwork">
+        <div class="hv-tag">
+          <div class="hv-tag-name">Original Acrylic Painting</div>
+          <div class="hv-tag-price">From KSh 4,500</div>
+          <div class="hv-tag-stars">★★★★★</div>
+        </div>
+      </div>
+      <div class="hv-float">
+        <div class="hv-float-label">Latest Review</div>
+        <div class="hv-float-row">
+          <img class="hv-float-avatar" src="https://images.unsplash.com/photo-1589156280159-27698a70f29e?w=100&auto=format&fit=crop" alt="">
+          <div>
+            <div class="hv-float-name">Amina W.</div>
+            <div class="hv-float-text">"Absolutely stunning work!"</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TICKER ═══ -->
+<div class="ticker">
+  <div class="ticker-track" id="ticker-track"></div>
+</div>
+
+<!-- ═══ SERVICES (TABS) ═══ -->
+<section class="sec" id="services">
+  <div class="sec-inner">
+    <div class="reveal">
+      <div class="sec-eyebrow"><span class="sec-eyebrow-line"></span> What I Do</div>
+      <h2 class="sec-h2">Services &amp; <em>Specialities</em></h2>
+      <p class="sec-desc">Every service is tailored, handmade, and delivered with care. Click a category to explore.</p>
+    </div>
+    <div class="services-layout reveal">
+      <div class="service-tabs" id="service-tabs">
+        <button class="stab active" data-panel="paintings" onclick="switchTab('paintings',this)">
+          <div class="stab-icon">🎨</div>
+          <div><div class="stab-label">Paintings</div><div class="stab-sub">Original canvas art</div></div>
+        </button>
+        <button class="stab" data-panel="handcrafts" onclick="switchTab('handcrafts',this)">
+          <div class="stab-icon">🧵</div>
+          <div><div class="stab-label">Handcrafts</div><div class="stab-sub">Woven &amp; beaded art</div></div>
+        </button>
+        <button class="stab" data-panel="decor" onclick="switchTab('decor',this)">
+          <div class="stab-icon">🪴</div>
+          <div><div class="stab-label">Home Décor</div><div class="stab-sub">Pots, trays &amp; more</div></div>
+        </button>
+        <button class="stab" data-panel="organizing" onclick="switchTab('organizing',this)">
+          <div class="stab-icon">📦</div>
+          <div><div class="stab-label">Organizing</div><div class="stab-sub">Storage solutions</div></div>
+        </button>
+        <button class="stab" data-panel="commissions" onclick="switchTab('commissions',this)">
+          <div class="stab-icon">✏️</div>
+          <div><div class="stab-label">Commissions</div><div class="stab-sub">Custom orders</div></div>
+        </button>
+      </div>
+      <div class="service-panels">
+        <div class="spanel active" id="panel-paintings">
+          <div class="spanel-card"><div class="spanel-card-icon">🖼️</div><div class="spanel-card-title">Acrylic on Canvas</div><div class="spanel-card-desc">Vibrant, textured acrylic paintings in any size. Landscapes, abstracts, portraits — all one-of-a-kind originals with certificate of authenticity.</div><span class="spanel-card-price">From KSh 4,500</span></div>
+          <div class="spanel-card"><div class="spanel-card-icon">💧</div><div class="spanel-card-title">Watercolour Works</div><div class="spanel-card-desc">Delicate, luminous watercolour paintings on premium cold-press paper. Perfect for portraits, botanicals, and cityscapes.</div><span class="spanel-card-price">From KSh 3,200</span></div>
+          <div class="spanel-wide"><div class="spanel-card"><div class="spanel-card-img"><img src="https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?w=400&auto=format&fit=crop" alt=""></div><div><div class="spanel-card-title">Mixed Media &amp; Oil</div><div class="spanel-card-desc">Large-format statement pieces combining oil paint, texture paste, and natural materials. Ideal for feature walls and corporate spaces. Custom sizing available.</div><span class="spanel-card-price">From KSh 8,000</span></div></div></div>
+        </div>
+        <div class="spanel" id="panel-handcrafts">
+          <div class="spanel-card"><div class="spanel-card-icon">🧶</div><div class="spanel-card-title">Macramé Wall Hangings</div><div class="spanel-card-desc">Hand-knotted natural cotton macramé in various sizes. Includes natural wood rod. Each piece is unique with dried botanicals woven in.</div><span class="spanel-card-price">From KSh 2,800</span></div>
+          <div class="spanel-card"><div class="spanel-card-icon">📿</div><div class="spanel-card-title">Beaded Accessories</div><div class="spanel-card-desc">Traditional Maasai-inspired beadwork — table runners, wall art, jewellery, and decorative borders. Plant-dyed beads on durable thread.</div><span class="spanel-card-price">From KSh 1,200</span></div>
+          <div class="spanel-card"><div class="spanel-card-icon">🧺</div><div class="spanel-card-title">Woven Sisal Baskets</div><div class="spanel-card-desc">Traditional kiondo-style baskets woven from natural sisal. Food-safe, durable, and available in various sizes for storage or display.</div><span class="spanel-card-price">From KSh 1,500</span></div>
+          <div class="spanel-card"><div class="spanel-card-icon">🪡</div><div class="spanel-card-title">Kikoy Textile Art</div><div class="spanel-card-desc">Authentic kikoy fabric transformed into table runners, cushion covers, and framed textile art. Colour-fast, machine washable options available.</div><span class="spanel-card-price">From KSh 1,800</span></div>
+        </div>
+        <div class="spanel" id="panel-decor">
+          <div class="spanel-card"><div class="spanel-card-icon">🏺</div><div class="spanel-card-title">Terracotta Pots</div><div class="spanel-card-desc">Hand-shaped and carved terracotta pots with geometric motifs. Fired with drainage holes, finished with wax. Sets of 1–5 available.</div><span class="spanel-card-price">From KSh 1,800 / set</span></div>
+          <div class="spanel-card"><div class="spanel-card-icon">🪵</div><div class="spanel-card-title">Carved Wooden Décor</div><div class="spanel-card-desc">Olive and mango wood bowls, candle holders, and wall plaques hand-carved by Nairobi artisans. Food-safe oil finish.</div><span class="spanel-card-price">From KSh 2,500</span></div>
+          <div class="spanel-card"><div class="spanel-card-icon">🕯️</div><div class="spanel-card-title">Candles &amp; Holders</div><div class="spanel-card-desc">Hand-poured soy and beeswax candles in terracotta and sisal holders. Scented with local botanicals — cedar, lemongrass, and jasmine.</div><span class="spanel-card-price">From KSh 900</span></div>
+          <div class="spanel-card"><div class="spanel-card-icon">🪞</div><div class="spanel-card-title">Mirror &amp; Frame Art</div><div class="spanel-card-desc">Handcrafted mirror frames and picture frames adorned with shells, beads, and macramé. Custom sizes available on request.</div><span class="spanel-card-price">From KSh 3,000</span></div>
+        </div>
+        <div class="spanel" id="panel-organizing">
+          <div class="spanel-card"><div class="spanel-card-icon">🗂️</div><div class="spanel-card-title">Desk Organizer Sets</div><div class="spanel-card-desc">4-piece sisal woven desk organizers in graduated sizes — perfect for pens, notepads, and cables. Earth tones, plant-dyed.</div><span class="spanel-card-price">From KSh 1,800 / set</span></div>
+          <div class="spanel-card"><div class="spanel-card-icon">🚿</div><div class="spanel-card-title">Bathroom Storage</div><div class="spanel-card-desc">Woven baskets, wooden trays, and sisal shelf liners for bathrooms and vanity areas. Moisture-resistant finishes available.</div><span class="spanel-card-price">From KSh 2,200</span></div>
+          <div class="spanel-wide"><div class="spanel-card"><div class="spanel-card-img"><img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=400&auto=format&fit=crop" alt=""></div><div><div class="spanel-card-title">Full Room Styling &amp; Organisation</div><div class="spanel-card-desc">A complete home organization and styling service where I visit your space, plan a layout, and furnish it with custom EcoArt pieces. Covers living rooms, bedrooms, offices, and kitchens. Book a free 30-minute consultation first.</div><span class="spanel-card-price">Consultation — Free · Full Service from KSh 12,000</span></div></div></div>
+        </div>
+        <div class="spanel" id="panel-commissions">
+          <div class="spanel-card"><div class="spanel-card-icon">🖼️</div><div class="spanel-card-title">Portrait Commissions</div><div class="spanel-card-desc">Personalised portraits of people, pets, and places in watercolour or acrylic. Reference photos required. 2–3 weeks turnaround. Signed original + digital scan.</div><span class="spanel-card-price">From KSh 8,000</span></div>
+          <div class="spanel-card"><div class="spanel-card-icon">🎁</div><div class="spanel-card-title">Gift Commissions</div><div class="spanel-card-desc">Custom art pieces for weddings, anniversaries, birthdays, and corporate gifts. Gift wrapping and handwritten notes included. Rush orders accepted.</div><span class="spanel-card-price">From KSh 4,500</span></div>
+          <div class="spanel-card"><div class="spanel-card-icon">🏢</div><div class="spanel-card-title">Corporate &amp; Office Art</div><div class="spanel-card-desc">Large-scale paintings and décor packages for offices, restaurants, hotels, and reception areas. Consultation included. Bulk pricing available.</div><span class="spanel-card-price">Quote on request</span></div>
+          <div class="spanel-card"><div class="spanel-card-icon">🌍</div><div class="spanel-card-title">Wholesale Orders</div><div class="spanel-card-desc">Bulk orders of crafts, décor, and accessories for retail, events, and interior projects. Minimum 10 pieces. Custom branding available.</div><span class="spanel-card-price">Quote on request</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PORTFOLIO ═══ -->
+<section class="sec" id="portfolio">
+  <div class="sec-inner">
+    <div class="portfolio-header">
+      <div class="reveal">
+        <div class="sec-eyebrow"><span class="sec-eyebrow-line"></span> My Work</div>
+        <h2 class="sec-h2">Portfolio &amp; <em>Shop</em></h2>
+        <p class="sec-desc">Browse my latest works. Click any piece to see details, or request it directly.</p>
+      </div>
+      <div class="filter-pills reveal" id="filter-pills">
+        <button class="pill active" data-cat="all" onclick="filterGallery('all')">All</button>
+        <button class="pill" data-cat="paintings" onclick="filterGallery('paintings')">🎨 Paintings</button>
+        <button class="pill" data-cat="handcrafts" onclick="filterGallery('handcrafts')">🧵 Handcrafts</button>
+        <button class="pill" data-cat="decor" onclick="filterGallery('decor')">🪴 Décor</button>
+        <button class="pill" data-cat="organizing" onclick="filterGallery('organizing')">📦 Organizing</button>
+        <button class="pill" data-cat="commissions" onclick="filterGallery('commissions')">✏️ Commissions</button>
+      </div>
+    </div>
+    <div id="gallery-grid"></div>
+  </div>
+</section>
+
+<!-- ═══ ABOUT ═══ -->
+<section class="sec" id="about">
+  <div class="sec-inner">
+    <div class="about-grid">
+      <div class="reveal-left">
+        <div class="sec-eyebrow"><span class="sec-eyebrow-line"></span> About Me</div>
+        <h2 class="sec-h2" style="color:var(--sand)">Creating beauty<br><em>from Kenyan earth</em></h2>
+        <div style="margin-top:24px">
+          <p style="font-size:.92rem;line-height:1.8;color:rgba(240,213,168,.65);margin-bottom:16px" id="about-bio-text">I'm a Nairobi-based artist and home décor specialist passionate about transforming spaces through handcrafted art. Every piece I create carries a story — rooted in Kenyan tradition, materials, and colour.</p>
+          <p style="font-size:.92rem;line-height:1.8;color:rgba(240,213,168,.65);margin-bottom:16px">I work with acrylic, watercolour, natural sisal, terracotta, and reclaimed wood. My craft is my livelihood — and every purchase directly supports a Kenyan artist.</p>
+          <p style="font-size:.92rem;line-height:1.8;color:rgba(240,213,168,.65)">Based in Nairobi, shipping Kenya-wide. Custom commissions open year-round.</p>
+        </div>
+        <div class="about-contact-grid" id="about-contact-grid" style="margin-top:28px">
+          <!-- filled by JS -->
+        </div>
+        <button class="wa-cta-btn" onclick="openWhatsApp('Hello! I found you on your EcoArt Works website and would like to get in touch.')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          Chat on WhatsApp
+        </button>
+      </div>
+      <div class="about-services reveal-right">
+        <div class="about-serv-item"><div class="about-serv-icon">🎨</div><div><div class="about-serv-title">Original Paintings</div><div class="about-serv-desc">Acrylic, watercolour &amp; oil. Landscapes, abstracts, portraits — each one-of-a-kind.</div></div></div>
+        <div class="about-serv-item"><div class="about-serv-icon">🧵</div><div><div class="about-serv-title">Handcrafts &amp; Weaving</div><div class="about-serv-desc">Macramé, sisal baskets, beaded accessories crafted with traditional Kenyan techniques.</div></div></div>
+        <div class="about-serv-item"><div class="about-serv-icon">🪴</div><div><div class="about-serv-title">Home Décor</div><div class="about-serv-desc">Terracotta pots, carved wood, candles — eco-friendly pieces to elevate any space.</div></div></div>
+        <div class="about-serv-item"><div class="about-serv-icon">📐</div><div><div class="about-serv-title">Home Organization</div><div class="about-serv-desc">Custom woven organizers, shelf styling, and full room organization consultations.</div></div></div>
+        <div class="about-serv-item"><div class="about-serv-icon">✏️</div><div><div class="about-serv-title">Custom Commissions</div><div class="about-serv-desc">Portraits, gifts, weddings, corporate art — personalized pieces made to order.</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TESTIMONIALS ═══ -->
+<section class="sec" id="testimonials">
+  <div class="sec-inner">
+    <div style="text-align:center;max-width:560px;margin:0 auto 56px" class="reveal">
+      <div class="sec-eyebrow" style="justify-content:center"><span class="sec-eyebrow-line"></span> Client Reviews <span class="sec-eyebrow-line"></span></div>
+      <h2 class="sec-h2">What my <em>clients</em> say</h2>
+      <p class="sec-desc" style="margin:10px auto 0">Real words from real people who've brought EcoArt Works into their homes.</p>
+    </div>
+    <div class="testi-scroll reveal">
+      <div class="tcard"><div class="tcard-stars">★★★★★</div><p class="tcard-quote">"The painting she made for our living room is breathtaking. People always ask where we got it — we're so proud to say it's an original Kenyan artwork."</p><div class="tcard-author"><img class="tcard-av" src="https://images.unsplash.com/photo-1589156280159-27698a70f29e?w=100&auto=format&fit=crop" alt=""><div><div class="tcard-name">Amina W.</div><div class="tcard-loc">Nairobi, Kenya</div></div></div></div>
+      <div class="tcard"><div class="tcard-stars">★★★★★</div><p class="tcard-quote">"She organized my entire home office using her handcrafted pieces. Functional and beautiful. I genuinely look forward to working in that room now."</p><div class="tcard-author"><img class="tcard-av" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&auto=format&fit=crop" alt=""><div><div class="tcard-name">David K.</div><div class="tcard-loc">Westlands, Nairobi</div></div></div></div>
+      <div class="tcard"><div class="tcard-stars">★★★★★</div><p class="tcard-quote">"I commissioned a wedding gift — a painting of the couple's home. She captured it perfectly. They cried when they opened it. Truly gifted hands."</p><div class="tcard-author"><img class="tcard-av" src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=100&auto=format&fit=crop" alt=""><div><div class="tcard-name">Grace N.</div><div class="tcard-loc">Karen, Nairobi</div></div></div></div>
+      <div class="tcard"><div class="tcard-stars">★★★★★</div><p class="tcard-quote">"The woven wall hanging transformed my bedroom. Tight weave, beautiful earth tones, delivered carefully packaged. Already ordered a second one!"</p><div class="tcard-author"><img class="tcard-av" src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=100&auto=format&fit=crop" alt=""><div><div class="tcard-name">Fatima A.</div><div class="tcard-loc">Mombasa, Kenya</div></div></div></div>
+      <div class="tcard"><div class="tcard-stars">★★★★★</div><p class="tcard-quote">"We hired her for a full living room décor project. Warm, earthy, and uniquely Kenyan. Every guest falls in love with the space. Worth every shilling."</p><div class="tcard-author"><img class="tcard-av" src="https://images.unsplash.com/photo-1599566150163-29194dcaad36?w=100&auto=format&fit=crop" alt=""><div><div class="tcard-name">Samuel O.</div><div class="tcard-loc">Kilimani, Nairobi</div></div></div></div>
+      <div class="tcard"><div class="tcard-stars">★★★★★</div><p class="tcard-quote">"The terracotta pots arrived faster than expected and were even more stunning in person. Affordable, authentic, and packed with so much care."</p><div class="tcard-author"><img class="tcard-av" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&auto=format&fit=crop" alt=""><div><div class="tcard-name">Esther M.</div><div class="tcard-loc">Eldoret, Kenya</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT ═══ -->
+<section class="sec" id="contact">
+  <div class="sec-inner">
+    <div class="reveal" style="text-align:center;max-width:520px;margin:0 auto 56px">
+      <div class="sec-eyebrow" style="justify-content:center"><span class="sec-eyebrow-line"></span> Get In Touch</div>
+      <h2 class="sec-h2">Let's create something <em>beautiful</em></h2>
+      <p class="sec-desc" style="margin:10px auto 0">Order a piece, commission custom art, or discuss a styling project. Based in Nairobi, shipping Kenya-wide.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="reveal-left">
+        <h3 id="ci-heading">Contact Info</h3>
+        <p id="ci-desc">Send a message below or reach out directly on WhatsApp for faster replies.</p>
+        <div id="contact-info-items"></div>
+        <button class="wa-cta-btn" onclick="openWhatsApp('Hello! I visited your EcoArt Works website and would love to enquire about your work.')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          Message on WhatsApp
+        </button>
+      </div>
+      <div class="contact-form-box reveal-right">
+        <form id="contact-form" onsubmit="handleContact(event)">
+          <div class="form-row">
+            <div class="fg"><label>Your Name</label><input type="text" placeholder="Full name" required></div>
+            <div class="fg"><label>Email</label><input type="email" placeholder="your@email.com" required></div>
+          </div>
+          <div class="fg"><label>Phone (optional)</label><input type="tel" placeholder="+254 7xx xxx xxx"></div>
+          <div class="fg">
+            <label>I'm interested in</label>
+            <select>
+              <option>Buying a finished piece</option>
+              <option>Custom commission</option>
+              <option>Home styling / organizing</option>
+              <option>Wholesale / bulk order</option>
+              <option>General enquiry</option>
+            </select>
+          </div>
+          <div class="fg"><label>Message</label><textarea placeholder="Describe what you're looking for — your budget, size, timeline…" required></textarea></div>
+          <button type="submit" class="btn-send">✉ Send Message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-name">EcoArt Works</div>
+        <p class="footer-brand-desc">Handcrafted art, décor &amp; home solutions from Nairobi. Every piece tells a story rooted in Kenyan tradition.</p>
+        <div class="footer-social">
+          <a class="fsoc" id="footer-wa-link" href="https://wa.me/254704902991" target="_blank" title="WhatsApp">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          </a>
+          <a class="fsoc" id="footer-ig-link" href="#" target="_blank" title="Instagram">📸</a>
+          <a class="fsoc" id="footer-fb-link" href="#" target="_blank" title="Facebook">📘</a>
+          <a class="fsoc" href="#contact" title="Email">✉</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Navigate</h4>
+        <a href="#hero">Home</a>
+        <a href="#services">Services</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#about">About</a>
+        <a href="#testimonials">Reviews</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <a href="#services" onclick="switchTab('paintings',document.querySelector('[data-panel=paintings]'))">Paintings</a>
+        <a href="#services" onclick="switchTab('handcrafts',document.querySelector('[data-panel=handcrafts]'))">Handcrafts</a>
+        <a href="#services" onclick="switchTab('decor',document.querySelector('[data-panel=decor]'))">Home Décor</a>
+        <a href="#services" onclick="switchTab('organizing',document.querySelector('[data-panel=organizing]'))">Organizing</a>
+        <a href="#services" onclick="switchTab('commissions',document.querySelector('[data-panel=commissions]'))">Commissions</a>
+      </div>
+      <div class="footer-col" id="footer-contact-col">
+        <h4>Contact</h4>
+        <!-- filled by JS -->
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 EcoArt Works · All rights reserved</span>
+      <span style="opacity:.4">Made with 🌿 in Nairobi</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════════════════ MODALS ══════════════════════ -->
+
+<!-- AUTH -->
+<div class="modal-wrap" id="modal-auth">
+  <div class="modal-box">
+    <button class="mclose" onclick="closeModal('modal-auth')">✕</button>
+    <div class="auth-logo">🔐</div>
+    <h3>Admin Login</h3>
+    <p class="modal-sub">Enter your credentials to manage your portfolio</p>
+    <form onsubmit="handleAuth(event)">
+      <div class="fg"><label>Username</label><input type="text" id="auth-user" placeholder="Enter username" autocomplete="username" required></div>
+      <div class="fg"><label>Password</label><input type="password" id="auth-pass" placeholder="Enter password" autocomplete="current-password" required></div>
+      <button type="submit" class="btn-send">🌿 Enter Dashboard</button>
+    </form>
+    <p class="auth-hint">First time? <span onclick="toggleSetup()">Create your account</span></p>
+    <div id="setup-area" style="display:none" class="setup-sep">
+      <h4>Create Admin Account</h4>
+      <div class="fg"><label>New Username</label><input type="text" id="setup-user" placeholder="Choose a username"></div>
+      <div class="fg"><label>New Password</label><input type="password" id="setup-pass" placeholder="Choose a strong password"></div>
+      <button type="button" class="btn-send" onclick="handleSetup()">✅ Save Credentials</button>
+    </div>
+  </div>
+</div>
+
+<!-- EDITOR -->
+<div class="modal-wrap" id="modal-editor">
+  <div class="modal-box">
+    <button class="mclose" onclick="closeModal('modal-editor')">✕</button>
+    <h3 id="editor-h">Add New Work</h3>
+    <p class="modal-sub" id="editor-sub">Fill in the details below to publish to your portfolio</p>
+    <form onsubmit="saveWork(event)" id="work-form">
+      <input type="hidden" id="edit-id">
+      <div class="form-row">
+        <div class="fg"><label>Title *</label><input type="text" id="p-name" placeholder="e.g. Savanna Sunset Painting" required></div>
+        <div class="fg">
+          <label>Category *</label>
+          <select id="p-cat">
+            <option value="paintings">🎨 Paintings</option>
+            <option value="handcrafts">🧵 Handcrafts</option>
+            <option value="decor">🪴 Home Décor</option>
+            <option value="organizing">📦 Organizing</option>
+            <option value="commissions">✏️ Commissions</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="fg"><label>Price (KSh) *</label><input type="number" id="p-price" placeholder="4500" min="0" required></div>
+        <div class="fg"><label>Original Price (if on sale)</label><input type="number" id="p-oldprice" placeholder="6000" min="0"></div>
+      </div>
+      <div class="fg"><label>Tagline *</label><input type="text" id="p-short" placeholder="One sentence description" required></div>
+      <div class="fg"><label>Full Description *</label><textarea id="p-desc" rows="3" placeholder="Materials, dimensions, care, story behind it…" required></textarea></div>
+      <div class="form-row">
+        <div class="fg"><label>Location</label><input type="text" id="p-loc" placeholder="Nairobi, Kenya"></div>
+        <div class="fg">
+          <label>Type / Condition</label>
+          <select id="p-cond">
+            <option value="Original">Original — One of a Kind</option>
+            <option value="Handmade">Handmade</option>
+            <option value="Available">Available Now</option>
+            <option value="Commission">Commission Only</option>
+            <option value="Limited">Limited Edition</option>
+          </select>
+        </div>
+      </div>
+      <div class="fg">
+        <label>Image — Upload File or Paste URL</label>
+        <input type="file" id="p-imgfile" accept="image/*" onchange="handleImgFile(this)" style="margin-bottom:8px;padding:8px;background:var(--mist);border:1.5px solid rgba(90,58,24,.14);border-radius:10px;width:100%;font-size:.82rem">
+        <input type="url" id="p-imgurl" placeholder="Or paste an image URL here" oninput="handleImgUrl(this)">
+        <div id="img-preview" style="margin-top:10px;display:none"><img id="img-preview-img" style="width:100%;height:160px;object-fit:cover;border-radius:10px;border:1.5px solid rgba(90,58,24,.12)" src="" alt="Preview"></div>
+      </div>
+      <div style="display:flex;gap:12px;margin-top:4px">
+        <button type="button" onclick="closeModal('modal-editor')" style="flex:1;padding:12px;border-radius:10px;border:1.5px solid rgba(90,58,24,.18);background:transparent;font-size:.85rem;font-weight:600;color:var(--bark);cursor:pointer">Cancel</button>
+        <button type="submit" class="btn-send" style="flex:2;margin-top:0;padding:12px"><span id="save-btn-txt">Publish Work</span></button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- DETAIL -->
+<div class="modal-wrap" id="modal-detail">
+  <div class="modal-box">
+    <div id="detail-content"></div>
+  </div>
+</div>
+
+<!-- REQUEST -->
+<div class="modal-wrap" id="modal-request">
+  <div class="modal-box">
+    <button class="mclose" onclick="closeModal('modal-request')">✕</button>
+    <h3>Request This Work</h3>
+    <p class="modal-sub">I'll get back to you via WhatsApp or email within 24 hours</p>
+    <div class="req-preview" id="req-preview"></div>
+    <form onsubmit="handleRequest(event)">
+      <div class="form-row">
+        <div class="fg"><label>Your Name *</label><input type="text" placeholder="Full name" required></div>
+        <div class="fg"><label>Email *</label><input type="email" placeholder="your@email.com" required></div>
+      </div>
+      <div class="fg"><label>Phone / WhatsApp</label><input type="tel" placeholder="+254 7xx xxx xxx"></div>
+      <div class="fg"><label>Message *</label><textarea rows="3" placeholder="I'm interested in this piece because…" required></textarea></div>
+      <div style="display:flex;gap:10px">
+        <button type="submit" class="btn-send" style="flex:1;margin-top:0">📩 Send Request</button>
+        <button type="button" onclick="reqViaWhatsApp()" class="btn-send" style="flex:1;margin-top:0;background:#25D366">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          WhatsApp
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- PROFILE -->
+<div class="modal-wrap" id="modal-profile">
+  <div class="modal-box">
+    <button class="mclose" onclick="closeModal('modal-profile')">✕</button>
+    <h3>Edit Your Profile</h3>
+    <p class="modal-sub">This information is shown to visitors across your website</p>
+    <form onsubmit="saveProfile(event)">
+      <div class="fg"><label>Business / Your Name</label><input type="text" id="prof-name" placeholder="EcoArt Works"></div>
+      <div class="fg"><label>Location</label><input type="text" id="prof-loc" placeholder="Nairobi, Kenya"></div>
+      <div class="fg"><label>WhatsApp Number (with country code)</label><input type="tel" id="prof-phone" placeholder="+254704902991"></div>
+      <div class="fg"><label>Email</label><input type="email" id="prof-email" placeholder="hello@ecoartworks.ke"></div>
+      <div class="fg"><label>Instagram Handle</label><input type="text" id="prof-ig" placeholder="@ecoartworks"></div>
+      <div class="fg"><label>Facebook Page URL</label><input type="url" id="prof-fb" placeholder="https://facebook.com/ecoartworks"></div>
+      <div class="fg"><label>Short Bio (shown in About section)</label><textarea id="prof-bio" rows="3" placeholder="A few sentences about yourself and your craft…"></textarea></div>
+      <button type="submit" class="btn-send">💾 Save Profile</button>
+    </form>
+  </div>
+</div>
+
+<!-- NOTIF PANEL -->
+<div id="notif-panel">
+  <div class="np-head">
+    <h4>🔔 Customer Requests</h4>
+    <button class="np-close" onclick="toggleNotif()">✕</button>
+  </div>
+  <div class="np-body" id="np-body">
+    <div class="np-empty">No requests yet</div>
+  </div>
+</div>
+
+<!-- ══════════════════════ SCRIPT ══════════════════════ -->
+<script>
+'use strict';
+
+/* ─── STATE ─── */
+let isAdmin = false;
+let currentFilter = 'all';
+let currentReqId  = null;
+let notifs = [];
+
+const WA_NUMBER = '254704902991';
+
+/* ─── PERSISTED DATA ─── */
+function ls(k,d){ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } }
+function lss(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+
+let adminCreds = ls('eaw_creds',{user:'admin',pass:'ecoart2025'});
+
+let profile = ls('eaw_profile',{
+  name:'EcoArt Works',
+  location:'Nairobi, Kenya',
+  phone:'+254704902991',
+  email:'hello@ecoartworks.ke',
+  ig:'@ecoartworks',
+  fb:'',
+  bio:''
+});
+
+let works = ls('eaw_works', [
+  { id:1, name:'Savanna Sunset — Acrylic on Canvas', cat:'paintings', price:7500, oldprice:9000,
+    short:'Warm textured acrylic capturing Kenya\'s golden hour over open savanna.',
+    desc:'Original acrylic on canvas (60cm×80cm). Layered texture in ochre, rust, and deep violet. Varnished for longevity. Certificate of authenticity included. Ready to hang.',
+    img:'https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?w=800&auto=format&fit=crop',
+    loc:'Nairobi, Kenya', cond:'Original', rating:5, reviews:38, date:'2025-01-10' },
+  { id:2, name:'Woven Wall Hanging — Earth Tones', cat:'handcrafts', price:3800, oldprice:null,
+    short:'Hand-knotted macramé in natural cotton with dried botanicals. Each piece unique.',
+    desc:'Large macramé wall hanging approx. 50cm×90cm. Hand-knotted from undyed natural cotton with foraged dried botanicals woven in. Wood rod included.',
+    img:'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=800&auto=format&fit=crop',
+    loc:'Nairobi, Kenya', cond:'Handmade', rating:5, reviews:56, date:'2025-01-18' },
+  { id:3, name:'Terracotta Plant Pot Set', cat:'decor', price:2200, oldprice:2800,
+    short:'Set of 3 hand-shaped terracotta pots with carved geometric motifs.',
+    desc:'Hand-shaped terracotta pots (small, medium, large) with carved geometric patterns. Drainage holes, wax finish. Perfect for succulents, herbs, or trailing plants.',
+    img:'https://images.unsplash.com/photo-1622467827417-bbe2237067a9?w=800&auto=format&fit=crop',
+    loc:'Nairobi, Kenya', cond:'Handmade', rating:5, reviews:44, date:'2025-02-01' },
+  { id:4, name:'Woven Sisal Desk Organizer Set', cat:'organizing', price:1800, oldprice:null,
+    short:'4-piece sisal woven organizers in graduated sizes. Practical and beautiful.',
+    desc:'Set of 4 sisal woven organizers in graduated sizes. Natural sisal dyed with plant-based dyes in earth tones. Flat base for stability. Each set unique.',
+    img:'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=800&auto=format&fit=crop',
+    loc:'Nairobi, Kenya', cond:'Handmade', rating:4, reviews:29, date:'2025-02-10' },
+  { id:5, name:'Custom Portrait Commission', cat:'commissions', price:12000, oldprice:null,
+    short:'Personalised portrait of a person, pet, or place in watercolour or acrylic.',
+    desc:'Commission a one-of-a-kind portrait on 40cm×50cm canvas or paper. 2–3 week turnaround after photo approval. Includes digital scan, signed original, and tracked delivery.',
+    img:'https://images.unsplash.com/photo-1578301978162-7aae4d755744?w=800&auto=format&fit=crop',
+    loc:'Nairobi, Kenya', cond:'Commission', rating:5, reviews:71, date:'2025-01-05' },
+  { id:6, name:'Beaded Kikoy Table Runner', cat:'handcrafts', price:2600, oldprice:3200,
+    short:'Traditional kikoy cotton with hand-beaded Maasai-pattern edging.',
+    desc:'40cm×150cm table runner made from authentic kikoy cotton with hand-beaded border in Maasai colours. Machine washable (gentle). Multiple colourways available.',
+    img:'https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=800&auto=format&fit=crop',
+    loc:'Nairobi, Kenya', cond:'Handmade', rating:5, reviews:33, date:'2025-02-14' }
+]);
+
+/* ─── DOM READY ─── */
+document.addEventListener('DOMContentLoaded', () => {
+  setTimeout(() => document.getElementById('loader').classList.add('fade-out'), 1800);
+
+  // Navbar scroll
+  window.addEventListener('scroll', () => {
+    document.getElementById('nav').classList.toggle('solid', window.scrollY > 50);
+    updateActiveNavLink();
+  }, {passive:true});
+
+  // Ticker
+  buildTicker();
+
+  // Particles
+  buildParticles();
+
+  // Counters
+  setupCounters();
+
+  // Scroll reveals
+  setupReveals();
+
+  // Render dynamic sections
+  renderGallery();
+  renderContactInfo();
+  renderAboutContact();
+  renderFooterContact();
+
+  // Close modals on overlay click
+  document.querySelectorAll('.modal-wrap').forEach(m => {
+    m.addEventListener('click', e => { if(e.target === m) closeModal(m.id); });
+  });
+
+  // ESC key
+  document.addEventListener('keydown', e => { if(e.key==='Escape') closeAllModals(); });
+});
+
+/* ─── TICKER ─── */
+function buildTicker(){
+  const items=['Original Paintings','Handcrafted Décor','Woven Baskets','Macramé Art','Terracotta Crafts','Kenyan Made','Custom Commissions','Home Styling','Eco Materials','Wall Hangings','Beaded Art','Sisal Weaving'];
+  const track = document.getElementById('ticker-track');
+  const html = items.map(i=>`<span class="ticker-item"><span class="ticker-dot">✦</span>${i}</span>`).join('');
+  track.innerHTML = html+html;
+}
+
+/* ─── PARTICLES ─── */
+function buildParticles(){
+  const wrap = document.getElementById('particles');
+  for(let i=0;i<20;i++){
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = 3 + Math.random()*6;
+    p.style.cssText = `
+      left:${Math.random()*100}%;
+      width:${size}px;height:${size}px;
+      background:${Math.random()>.5?'rgba(240,213,168,.6)':'rgba(94,140,63,.6)'};
+      animation-duration:${14+Math.random()*20}s;
+      animation-delay:${Math.random()*20}s;
+    `;
+    wrap.appendChild(p);
+  }
+}
+
+/* ─── COUNTERS ─── */
+function setupCounters(){
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if(!e.isIntersecting) return;
+      const el = e.target;
+      const to = parseInt(el.dataset.to);
+      let cur = 0;
+      const step = to / 60;
+      const timer = setInterval(() => {
+        cur += step;
+        if(cur >= to){ cur=to; clearInterval(timer); }
+        el.textContent = Math.floor(cur);
+      }, 22);
+      obs.unobserve(el);
+    });
+  }, {threshold:.5});
+  document.querySelectorAll('.count').forEach(el => obs.observe(el));
+}
+
+/* ─── SCROLL REVEALS ─── */
+function setupReveals(){
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); obs.unobserve(e.target); } });
+  }, {threshold:.1, rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el => obs.observe(el));
+}
+
+/* ─── ACTIVE NAV ─── */
+function updateActiveNavLink(){
+  const sections = ['hero','services','portfolio','about','testimonials','contact'];
+  let active = 'hero';
+  sections.forEach(id => {
+    const s = document.getElementById(id);
+    if(s && s.getBoundingClientRect().top <= 90) active = id;
+  });
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#'+active);
+  });
+}
+
+/* ─── MOBILE DRAWER ─── */
+function toggleDrawer(){
+  document.getElementById('nav-drawer').classList.toggle('open');
+  document.getElementById('nav-overlay').classList.toggle('on');
+}
+function closeDrawer(){
+  document.getElementById('nav-drawer').classList.remove('open');
+  document.getElementById('nav-overlay').classList.remove('on');
+}
+
+/* ─── SERVICE TABS ─── */
+function switchTab(panelId, btn){
+  document.querySelectorAll('.stab').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.spanel').forEach(p => p.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  const panel = document.getElementById('panel-'+panelId);
+  if(panel) panel.classList.add('active');
+}
+
+/* ─── GALLERY FILTER ─── */
+function filterGallery(cat){
+  currentFilter = cat;
+  document.querySelectorAll('.pill').forEach(p => p.classList.toggle('active', p.dataset.cat===cat));
+  renderGallery();
+}
+
+/* ─── RENDER GALLERY ─── */
+function renderGallery(){
+  const grid = document.getElementById('gallery-grid');
+  const list = currentFilter==='all' ? works : works.filter(w => w.cat===currentFilter);
+
+  if(!list.length){
+    grid.innerHTML = `<div class="empty-gallery">
+      <div class="empty-gallery-icon">🌱</div>
+      <h3>Nothing here yet</h3>
+      <p>${isAdmin ? 'Add your first work using the "+ Add Work" button above.' : 'Check back soon — more work coming!'}</p>
+    </div>`;
+    return;
+  }
+
+  grid.innerHTML = list.map((w,i) => cardHTML(w,i)).join('');
+}
+
+function starsHTML(r){
+  return '★'.repeat(r) + '☆'.repeat(5-r);
+}
+
+function catLabel(c){
+  const m={paintings:'🎨 Painting',handcrafts:'🧵 Handcraft',decor:'🪴 Décor',organizing:'📦 Organizing',commissions:'✏ Commission'};
+  return m[c]||c;
+}
+
+function cardHTML(w,i){
+  const disc = w.oldprice ? Math.round((1-w.price/w.oldprice)*100) : 0;
+  const imgEl = w.img
+    ? `<img src="${w.img}" alt="${w.name}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">`
+    : '';
+  const placeholder = `<div class="gc-img-placeholder" ${w.img?'style="display:none"':''}>🎨</div>`;
+
+  const adminActions = `
+    <div class="gc-actions">
+      <button class="btn-edit-card" onclick="event.stopPropagation();openEditor(${w.id})">✏ Edit</button>
+      <button class="btn-del-card"  onclick="event.stopPropagation();deleteWork(${w.id})" title="Delete">🗑</button>
+    </div>`;
+
+  const visitorActions = `
+    <div class="gc-actions">
+      <button class="btn-enquire" onclick="event.stopPropagation();openRequest(${w.id})">📩 Enquire / Buy</button>
+      <button class="btn-eye"     onclick="event.stopPropagation();openDetail(${w.id})" title="View details">👁</button>
+    </div>`;
+
+  return `
+  <div class="gallery-card" onclick="openDetail(${w.id})" style="animation-delay:${i*0.06}s">
+    <div class="gc-img">
+      ${imgEl}${placeholder}
+      ${disc>0 ? `<span class="gc-badge sale">−${disc}%</span>` : ''}
+      <span class="gc-badge verified">✓ Original</span>
+    </div>
+    <div class="gc-body">
+      <div class="gc-cat">${catLabel(w.cat)}</div>
+      <div class="gc-name">${w.name}</div>
+      <div class="gc-short">${w.short}</div>
+      <div style="margin-bottom:10px">
+        <span class="gc-stars">${starsHTML(w.rating)}</span>
+        <span class="gc-reviews">${w.rating}.0 · ${w.reviews} reviews</span>
+      </div>
+      <div class="gc-footer">
+        <div>
+          <span class="gc-price">KSh ${w.price.toLocaleString()}</span>
+          ${w.oldprice ? `<span class="gc-old">KSh ${w.oldprice.toLocaleString()}</span>` : ''}
+        </div>
+      </div>
+      ${isAdmin ? adminActions : visitorActions}
+    </div>
+  </div>`;
+}
+
+/* ─── DETAIL ─── */
+function openDetail(id){
+  const w = works.find(x => x.id===id);
+  if(!w) return;
+  const disc = w.oldprice ? Math.round((1-w.price/w.oldprice)*100) : 0;
+
+  const adminBtn = isAdmin
+    ? `<button class="btn-enquire" style="flex:1;padding:12px;border-radius:12px" onclick="closeModal('modal-detail');openEditor(${w.id})">✏ Edit This Work</button>`
+    : `<button class="btn-enquire" style="flex:1;padding:12px;border-radius:12px" onclick="closeModal('modal-detail');openRequest(${w.id})">📩 Enquire / Buy</button>`;
+
+  document.getElementById('detail-content').innerHTML = `
+    <div class="detail-grid">
+      <div class="detail-img-area">
+        ${w.img ? `<img src="${w.img}" alt="${w.name}">` : '<div class="detail-img-placeholder">🎨</div>'}
+        ${disc>0 ? `<div class="detail-img-badge">−${disc}% OFF</div>` : ''}
+        <button onclick="closeModal('modal-detail')" style="position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;background:rgba(22,18,13,.7);color:#fff;border:none;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(8px)">✕</button>
+      </div>
+      <div class="detail-body">
+        <div class="detail-cat">${catLabel(w.cat)}</div>
+        <div class="detail-name">${w.name}</div>
+        <div class="detail-short">${w.short}</div>
+        <div class="detail-stars">${starsHTML(w.rating)} <span style="font-size:.78rem;color:var(--bark);opacity:.6;margin-left:6px">${w.rating}.0 · ${w.reviews} reviews</span></div>
+        <div class="detail-price-row">
+          <span class="detail-price">KSh ${w.price.toLocaleString()}</span>
+          ${w.oldprice ? `<span class="detail-oldprice">KSh ${w.oldprice.toLocaleString()}</span>` : ''}
+        </div>
+        <div class="detail-meta-grid">
+          <div class="dmi"><div class="dmi-lbl">Location</div><div class="dmi-val">📍 ${w.loc||'Nairobi, Kenya'}</div></div>
+          <div class="dmi"><div class="dmi-lbl">Type</div><div class="dmi-val">${w.cond}</div></div>
+          <div class="dmi"><div class="dmi-lbl">Listed</div><div class="dmi-val">📅 ${w.date}</div></div>
+          <div class="dmi"><div class="dmi-lbl">Authenticity</div><div class="dmi-val" style="color:var(--moss);font-weight:600">✓ Original</div></div>
+        </div>
+        <div class="detail-desc-block">
+          <h5>About This Piece</h5>
+          <p>${w.desc}</p>
+        </div>
+        <div class="detail-btns">
+          ${adminBtn}
+          <button onclick="shareWork(${w.id})" style="width:44px;border-radius:12px;border:1.5px solid rgba(90,58,24,.15);background:var(--cream);color:var(--bark);cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;transition:all .2s" title="Share" onmouseover="this.style.background='var(--clay)';this.style.color='#fff'" onmouseout="this.style.background='var(--cream)';this.style.color='var(--bark)'">↗</button>
+        </div>
+      </div>
+    </div>`;
+  openModal('modal-detail');
+}
+
+/* ─── REQUEST ─── */
+function openRequest(id){
+  const w = works.find(x => x.id===id);
+  if(!w) return;
+  currentReqId = id;
+  document.getElementById('req-preview').innerHTML = `
+    ${w.img ? `<img class="req-preview-img" src="${w.img}" alt="">` : '<div class="req-preview-img" style="display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--clay),var(--moss));font-size:1.6rem">🎨</div>'}
+    <div><div class="req-preview-name">${w.name}</div><div class="req-preview-price">KSh ${w.price.toLocaleString()}</div></div>`;
+  openModal('modal-request');
+}
+
+function handleRequest(e){
+  e.preventDefault();
+  const w = works.find(x => x.id===currentReqId);
+  closeModal('modal-request');
+  showToast('Request sent! I\'ll reach out within 24 hours 🌿', 'success');
+  if(w) addNotif(w.name, 'New enquiry / purchase request received');
+  currentReqId = null;
+}
+
+function reqViaWhatsApp(){
+  const w = works.find(x => x.id===currentReqId);
+  const msg = w ? `Hello! I'm interested in "${w.name}" (KSh ${w.price.toLocaleString()}) from your EcoArt Works website. Can you share more details?` : 'Hello! I found your EcoArt Works website and want to enquire about a piece.';
+  openWhatsApp(msg);
+  closeModal('modal-request');
+}
+
+/* ─── CONTACT FORM ─── */
+function handleContact(e){
+  e.preventDefault();
+  showToast('Message sent! I\'ll reply within 24 hours ✉', 'success');
+  e.target.reset();
+}
+
+/* ─── WHATSAPP ─── */
+function openWhatsApp(msg){
+  const num = profile.phone ? profile.phone.replace(/\D/g,'') : WA_NUMBER;
+  const url = `https://wa.me/${num}?text=${encodeURIComponent(msg)}`;
+  window.open(url,'_blank');
+}
+
+/* ─── SHARE ─── */
+function shareWork(id){
+  const w = works.find(x => x.id===id);
+  if(!w) return;
+  const text = `Check out "${w.name}" on EcoArt Works — KSh ${w.price.toLocaleString()}`;
+  if(navigator.share){
+    navigator.share({title:w.name, text, url:window.location.href});
+  } else {
+    navigator.clipboard.writeText(window.location.href + '#portfolio').then(()=>{
+      showToast('Link copied!','success');
+    });
+  }
+}
+
+/* ─── ADMIN ─── */
+function onAdminBtnClick(){
+  if(isAdmin){
+    const c = confirm('Admin options:\nOK → Edit Profile & Contact Info\nCancel → Log Out');
+    if(c) openProfile(); else logOut();
+  } else {
+    document.getElementById('setup-area').style.display='none';
+    openModal('modal-auth');
+    setTimeout(()=>document.getElementById('auth-user').focus(),400);
+  }
+}
+
+function handleAuth(e){
+  e.preventDefault();
+  const u = document.getElementById('auth-user').value.trim();
+  const p = document.getElementById('auth-pass').value;
+  if(u===adminCreds.user && p===adminCreds.pass){
+    isAdmin=true;
+    closeModal('modal-auth');
+    updateAdminUI();
+    showToast('Welcome back! 🌿','success');
+  } else {
+    showToast('Incorrect username or password','error');
+    document.getElementById('auth-pass').value='';
+    document.getElementById('auth-pass').focus();
+  }
+}
+
+function toggleSetup(){
+  const a = document.getElementById('setup-area');
+  a.style.display = a.style.display==='none' ? 'block' : 'none';
+}
+
+function handleSetup(){
+  const u = document.getElementById('setup-user').value.trim();
+  const p = document.getElementById('setup-pass').value;
+  if(!u||!p){ showToast('Fill in both fields','error'); return; }
+  if(p.length<6){ showToast('Password must be at least 6 characters','error'); return; }
+  adminCreds={user:u,pass:p};
+  lss('eaw_creds',adminCreds);
+  showToast('Account saved! Now log in.','success');
+  document.getElementById('setup-area').style.display='none';
+  document.getElementById('auth-user').value=u;
+  document.getElementById('auth-pass').value='';
+}
+
+function logOut(){
+  isAdmin=false;
+  updateAdminUI();
+  showToast('Logged out','info');
+}
+
+function updateAdminUI(){
+  const adminBtn  = document.getElementById('admin-btn');
+  const addBtn    = document.getElementById('add-btn');
+  const ribbon    = document.getElementById('admin-ribbon');
+  const notifBtn  = document.getElementById('notif-btn');
+
+  if(isAdmin){
+    adminBtn.textContent='⚙ Admin ▾';
+    adminBtn.classList.add('logged-in');
+    addBtn.classList.add('on');
+    ribbon.classList.add('on');
+    notifBtn.classList.add('on');
+  } else {
+    adminBtn.textContent='🔒 Admin';
+    adminBtn.classList.remove('logged-in');
+    addBtn.classList.remove('on');
+    ribbon.classList.remove('on');
+    notifBtn.classList.remove('on');
+    document.getElementById('notif-panel').classList.remove('open');
+  }
+  renderGallery();
+}
+
+/* ─── EDITOR ─── */
+function openEditor(id=null){
+  if(!isAdmin) return;
+  document.getElementById('editor-h').textContent    = id ? 'Edit Work' : 'Add New Work';
+  document.getElementById('editor-sub').textContent  = id ? 'Update the details below' : 'Fill in the details to publish to your portfolio';
+  document.getElementById('save-btn-txt').textContent = id ? 'Update Work' : 'Publish Work';
+  document.getElementById('edit-id').value = id||'';
+  document.getElementById('img-preview').style.display='none';
+
+  if(id){
+    const w = works.find(x=>x.id===id);
+    document.getElementById('p-name').value    = w.name;
+    document.getElementById('p-cat').value     = w.cat;
+    document.getElementById('p-price').value   = w.price;
+    document.getElementById('p-oldprice').value= w.oldprice||'';
+    document.getElementById('p-short').value   = w.short;
+    document.getElementById('p-desc').value    = w.desc;
+    document.getElementById('p-loc').value     = w.loc||'';
+    document.getElementById('p-cond').value    = w.cond;
+    document.getElementById('p-imgurl').value  = (w.img&&!w.img.startsWith('data:'))?w.img:'';
+    if(w.img){
+      document.getElementById('img-preview-img').src=w.img;
+      document.getElementById('img-preview').style.display='block';
+    }
+  } else {
+    document.getElementById('work-form').reset();
+  }
+  openModal('modal-editor');
+  setTimeout(()=>document.getElementById('p-name').focus(),400);
+}
+
+function handleImgFile(input){
+  if(!input.files||!input.files[0]) return;
+  const file = input.files[0];
+  if(file.size > 5*1024*1024){ showToast('Image must be under 5MB','error'); return; }
+  const reader = new FileReader();
+  reader.onload = e => {
+    document.getElementById('p-imgurl').value='';
+    document.getElementById('img-preview-img').src=e.target.result;
+    document.getElementById('img-preview').style.display='block';
+  };
+  reader.readAsDataURL(file);
+}
+
+function handleImgUrl(input){
+  const url = input.value.trim();
+  if(url){
+    document.getElementById('img-preview-img').src=url;
+    document.getElementById('img-preview').style.display='block';
+    document.getElementById('p-imgfile').value='';
+  } else {
+    document.getElementById('img-preview').style.display='none';
+  }
+}
+
+function saveWork(e){
+  e.preventDefault();
+  const id = document.getElementById('edit-id').value;
+
+  // Resolve image: file upload (data URL) takes priority, then URL field, then existing
+  let img = null;
+  const fileInput = document.getElementById('p-imgfile');
+  const previewSrc = document.getElementById('img-preview-img').src;
+  const urlVal = document.getElementById('p-imgurl').value.trim();
+
+  if(fileInput.files && fileInput.files[0] && previewSrc && previewSrc.startsWith('data:')){
+    img = previewSrc;
+  } else if(urlVal){
+    img = urlVal;
+  } else if(id){
+    const existing = works.find(x=>x.id==id);
+    img = existing ? existing.img : null;
+  }
+
+  const w = {
+    name:  document.getElementById('p-name').value.trim(),
+    cat:   document.getElementById('p-cat').value,
+    price: parseInt(document.getElementById('p-price').value),
+    oldprice: parseInt(document.getElementById('p-oldprice').value)||null,
+    short: document.getElementById('p-short').value.trim(),
+    desc:  document.getElementById('p-desc').value.trim(),
+    loc:   document.getElementById('p-loc').value.trim()||'Nairobi, Kenya',
+    cond:  document.getElementById('p-cond').value,
+    img,
+  };
+
+  if(id){
+    const idx = works.findIndex(x=>x.id==id);
+    works[idx] = {...works[idx], ...w};
+    showToast('Work updated ✅','success');
+  } else {
+    works.unshift({...w, id:Date.now(), rating:5, reviews:0, date:new Date().toISOString().split('T')[0]});
+    showToast('Published! 🌿','success');
+  }
+
+  lss('eaw_works',works);
+  renderGallery();
+  closeModal('modal-editor');
+}
+
+function deleteWork(id){
+  if(!confirm('Delete this work from your portfolio?')) return;
+  works = works.filter(x=>x.id!==id);
+  lss('eaw_works',works);
+  renderGallery();
+  showToast('Deleted','info');
+}
+
+/* ─── PROFILE ─── */
+function openProfile(){
+  document.getElementById('prof-name').value  = profile.name||'';
+  document.getElementById('prof-loc').value   = profile.location||'';
+  document.getElementById('prof-phone').value = profile.phone||'';
+  document.getElementById('prof-email').value = profile.email||'';
+  document.getElementById('prof-ig').value    = profile.ig||'';
+  document.getElementById('prof-fb').value    = profile.fb||'';
+  document.getElementById('prof-bio').value   = profile.bio||'';
+  openModal('modal-profile');
+}
+
+function saveProfile(e){
+  e.preventDefault();
+  profile = {
+    name:     document.getElementById('prof-name').value.trim(),
+    location: document.getElementById('prof-loc').value.trim(),
+    phone:    document.getElementById('prof-phone').value.trim(),
+    email:    document.getElementById('prof-email').value.trim(),
+    ig:       document.getElementById('prof-ig').value.trim(),
+    fb:       document.getElementById('prof-fb').value.trim(),
+    bio:      document.getElementById('prof-bio').value.trim(),
+  };
+  lss('eaw_profile',profile);
+  closeModal('modal-profile');
+  renderContactInfo();
+  renderAboutContact();
+  renderFooterContact();
+  updateWALinks();
+  showToast('Profile updated!','success');
+}
+
+function renderContactInfo(){
+  const el = document.getElementById('contact-info-items');
+  if(!el) return;
+  el.innerHTML = `
+    <div class="cinfo-item"><div class="cinfo-icon">📍</div><div><div class="cinfo-lbl">Location</div><div class="cinfo-val">${profile.location}</div></div></div>
+    <div class="cinfo-item"><div class="cinfo-icon">📞</div><div><div class="cinfo-lbl">Phone / WhatsApp</div><div class="cinfo-val">${profile.phone}</div></div></div>
+    <div class="cinfo-item"><div class="cinfo-icon">✉</div><div><div class="cinfo-lbl">Email</div><div class="cinfo-val">${profile.email}</div></div></div>
+    <div class="cinfo-item"><div class="cinfo-icon">📸</div><div><div class="cinfo-lbl">Instagram</div><div class="cinfo-val">${profile.ig}</div></div></div>`;
+}
+
+function renderAboutContact(){
+  const el = document.getElementById('about-contact-grid');
+  if(!el) return;
+  el.innerHTML = `
+    <div class="aci"><div class="aci-icon">📍</div><div class="aci-lbl">Location</div><div class="aci-val">${profile.location}</div></div>
+    <div class="aci"><div class="aci-icon">📞</div><div class="aci-lbl">Phone</div><div class="aci-val">${profile.phone}</div></div>
+    <div class="aci"><div class="aci-icon">✉</div><div class="aci-lbl">Email</div><div class="aci-val">${profile.email}</div></div>
+    <div class="aci"><div class="aci-icon">📸</div><div class="aci-lbl">Instagram</div><div class="aci-val">${profile.ig}</div></div>`;
+
+  const bio = document.getElementById('about-bio-text');
+  if(bio && profile.bio) bio.textContent = profile.bio;
+}
+
+function renderFooterContact(){
+  const el = document.getElementById('footer-contact-col');
+  if(!el) return;
+  el.innerHTML = `
+    <h4>Contact</h4>
+    <a href="tel:${profile.phone}">${profile.phone}</a>
+    <a href="mailto:${profile.email}">${profile.email}</a>
+    <a href="https://wa.me/${(profile.phone||WA_NUMBER).replace(/\D/g,'')}" target="_blank">WhatsApp</a>
+    ${profile.ig?`<a href="https://instagram.com/${profile.ig.replace('@','')}" target="_blank">${profile.ig}</a>`:''}`;
+  updateWALinks();
+}
+
+function updateWALinks(){
+  const num = (profile.phone||WA_NUMBER).replace(/\D/g,'');
+  const waEl = document.getElementById('footer-wa-link');
+  if(waEl) waEl.href=`https://wa.me/${num}`;
+  const igEl = document.getElementById('footer-ig-link');
+  if(igEl && profile.ig) igEl.href=`https://instagram.com/${profile.ig.replace('@','')}`;
+  const fbEl = document.getElementById('footer-fb-link');
+  if(fbEl && profile.fb) fbEl.href=profile.fb;
+}
+
+/* ─── NOTIFICATIONS ─── */
+function addNotif(product, msg){
+  notifs.unshift({product, msg, time: new Date().toLocaleTimeString('en-KE',{hour:'2-digit',minute:'2-digit'})});
+  renderNotifs();
+  updateNotifDot();
+}
+
+function renderNotifs(){
+  const body = document.getElementById('np-body');
+  if(!notifs.length){ body.innerHTML='<div class="np-empty">No requests yet</div>'; return; }
+  body.innerHTML = notifs.map(n=>`
+    <div class="np-item">
+      <div class="np-item-prod">${n.product}</div>
+      <div class="np-item-msg">${n.msg}</div>
+      <div class="np-item-time">${n.time}</div>
+    </div>`).join('');
+}
+
+function updateNotifDot(){
+  const dot = document.getElementById('notif-dot');
+  if(notifs.length>0){ dot.textContent=notifs.length; dot.classList.add('on'); }
+  else dot.classList.remove('on');
+}
+
+function toggleNotif(){
+  document.getElementById('notif-panel').classList.toggle('open');
+}
+
+/* ─── MODALS ─── */
+function openModal(id){
+  const m = document.getElementById(id);
+  m.classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(id){
+  const m = document.getElementById(id);
+  if(m){ m.classList.remove('open'); }
+  if(!document.querySelector('.modal-wrap.open')) document.body.style.overflow='';
+}
+function closeAllModals(){
+  document.querySelectorAll('.modal-wrap.open').forEach(m=>m.classList.remove('open'));
+  document.body.style.overflow='';
+}
+
+/* ─── TOAST ─── */
+function showToast(msg, type='success'){
+  const wrap = document.getElementById('toast-wrap');
+  const t = document.createElement('div');
+  t.className=`toast t-${type}`;
+  const icons={success:'✅',error:'❌',info:'ℹ️'};
+  t.innerHTML=`<span class="toast-icon">${icons[type]||'✅'}</span><span>${msg}</span>`;
+  wrap.appendChild(t);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>t.classList.add('show')));
+  setTimeout(()=>{
+    t.classList.remove('show');
+    setTimeout(()=>t.remove(),400);
+  },3600);
+}
+</script>
+</body>
+</html>
